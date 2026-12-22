@@ -3,3 +3,8 @@
 /reports/
 /dist/
 /reports.*/
+
+# Nix
+default.nix
+.envrc
+.direnv/

@@ -128,6 +128,7 @@ reports/
 | `-batch` | `20` | projects per commit-scan batch |
 | `-no-commits` | `false` | skip the commit scan (fastest) |
 | `-rescan` | `false` | scan commits again in projects already scanned |
+| `-add-hidden-text` | | text embedded invisibly in every PDF (only text extraction, e.g. an LLM, sees it) |
 | `-version` | `false` | print the version and exit |
 
 ## Contents of the reports

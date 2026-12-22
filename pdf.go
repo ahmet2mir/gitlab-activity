@@ -65,6 +65,26 @@ func newDoc(title, subtitle, footer string) *doc {
 	return d
 }
 
+// hidden writes s on the current page as fully transparent, tiny text: a
+// human reader sees nothing, but text extraction (copy/paste, LLM ingestion)
+// still picks it up. The cursor position and page-break settings are kept.
+func (d *doc) hidden(s string) {
+	if strings.TrimSpace(s) == "" {
+		return
+	}
+	x, y := d.GetXY()
+	auto, margin := d.GetAutoPageBreak()
+	d.SetAutoPageBreak(false, 0)
+	d.SetAlpha(0, "Normal")
+	d.SetFont(font, "", 1)
+	d.SetTextColor(255, 255, 255)
+	d.SetXY(d.left, 1)
+	d.MultiCell(d.width(), 0.5, d.tr(s), "", "L", false)
+	d.SetAlpha(1, "Normal")
+	d.SetAutoPageBreak(auto, margin)
+	d.SetXY(x, y)
+}
+
 func (d *doc) width() float64 { return d.pageW - d.left - d.right }
 
 // tr converts UTF-8 to the cp1252 encoding of the core PDF fonts and strips

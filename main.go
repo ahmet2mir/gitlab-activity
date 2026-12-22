@@ -39,6 +39,7 @@ func main() {
 		batch     = flag.Int("batch", 20, "projects per commit-scan batch (progress is saved after each)")
 		noCommits = flag.Bool("no-commits", false, "skip the per-project commit scan")
 		rescan    = flag.Bool("rescan", false, "scan commits again in projects already scanned for the same range")
+		hidden    = flag.String("add-hidden-text", "", "text embedded invisibly in the PDFs (readable by text extraction, e.g. LLMs)")
 		showVer   = flag.Bool("version", false, "print the version and exit")
 		authors   listFlag
 		groups    listFlag
@@ -124,7 +125,7 @@ func main() {
 		if u, err := url.Parse(*gitlabURL); err == nil && u.Host != "" {
 			host = u.Host
 		}
-		if err := Report(d, ReportOptions{Out: *outDir, Since: since, Until: until, Loc: loc, Instance: host}); err != nil {
+		if err := Report(d, ReportOptions{Out: *outDir, Since: since, Until: until, Loc: loc, Instance: host, Hidden: *hidden}); err != nil {
 			log.Fatal(err)
 		}
 	}
