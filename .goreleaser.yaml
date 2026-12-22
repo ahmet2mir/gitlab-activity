@@ -27,10 +27,10 @@ archives:
 checksum:
   name_template: checksums.txt
 
+# semantic-release creates the GitHub release and its notes; GoReleaser
+# only uploads the archives to it.
 changelog:
-  sort: asc
-  filters:
-    exclude:
-      - "^docs:"
-      - "^chore:"
-      - "^ci:"
+  disable: true
+
+release:
+  mode: keep-existing

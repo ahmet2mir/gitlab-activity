@@ -41,7 +41,7 @@ on Windows (PowerShell):
 powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/ahmet2mir/gitlab-activity/main/install.ps1 | iex"
 ```
 
-Both scripts read `VERSION` (e.g. `0.1.0`, default: latest) and
+Both scripts read `VERSION` (e.g. `1.0.0`, default: latest) and
 `INSTALL_DIR`. Defaults: `/usr/local/bin` (sudo if needed) on Linux and
 macOS; `%LOCALAPPDATA%\Programs\gitlab-activity` on Windows, added to the
 user `PATH`. Examples:
@@ -51,7 +51,7 @@ INSTALL_DIR=~/.local/bin bash -c "$(curl -fsSL https://raw.githubusercontent.com
 ```
 
 ```powershell
-$env:VERSION = '0.1.0'; irm https://raw.githubusercontent.com/ahmet2mir/gitlab-activity/main/install.ps1 | iex
+$env:VERSION = '1.0.0'; irm https://raw.githubusercontent.com/ahmet2mir/gitlab-activity/main/install.ps1 | iex
 ```
 
 With Go:
@@ -64,7 +64,7 @@ Manually from the
 [releases](https://github.com/ahmet2mir/gitlab-activity/releases):
 
 ```sh
-VERSION=0.1.0
+VERSION=1.0.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
 curl -fsSL "https://github.com/ahmet2mir/gitlab-activity/releases/download/v${VERSION}/gitlab-activity_${VERSION}_${OS}_${ARCH}.tar.gz" \
@@ -167,12 +167,19 @@ render, other characters (emoji, CJK) are replaced by `?`.
 
 ## Release
 
-Push a `vX.Y.Z` tag: the `release` workflow builds the binaries for Linux,
-macOS and Windows (amd64, arm64) with GoReleaser and publishes them.
+Releases are automatic. On every push to `main`,
+[semantic-release](https://semantic-release.gitbook.io/) reads the
+[Conventional Commits](https://www.conventionalcommits.org/) since the last
+tag, picks the next version, then creates the tag and the GitHub release;
+GoReleaser attaches the binaries for Linux, macOS and Windows (amd64,
+arm64) and `checksums.txt`.
 
-```sh
-git tag v0.1.0 && git push origin v0.1.0
-```
+| Commit | Release |
+|---|---|
+| `fix: ...` | patch, `1.0.1` |
+| `feat: ...` | minor, `1.1.0` |
+| `feat!: ...` or a `BREAKING CHANGE:` footer | major, `2.0.0` |
+| `docs:`, `ci:`, `chore:`, ... | none |
 
 ## License
 
