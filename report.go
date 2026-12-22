@@ -16,6 +16,7 @@ type ReportOptions struct {
 	Until    time.Time
 	Loc      *time.Location
 	Instance string
+	Hidden   string
 }
 
 // Report writes one PDF per month and one summary PDF per year.
@@ -78,6 +79,7 @@ func statTiles(s Stats) []tile {
 
 func monthReport(d *Dataset, p *Period, month time.Time, path string, opt ReportOptions) error {
 	doc := newDoc("GitLab activity - "+month.Format("January 2006"), subtitle(d, opt), footer(d))
+	doc.hidden(opt.Hidden)
 	s := p.Stats(opt.Loc)
 	doc.tiles(statTiles(s), 4)
 	doc.note(fmt.Sprintf("%d active day%s this month.", s.ActiveDays, plural(s.ActiveDays)))
@@ -149,6 +151,7 @@ func monthReport(d *Dataset, p *Period, month time.Time, path string, opt Report
 
 func yearReport(d *Dataset, p *Period, months map[string]*Period, year, path string, opt ReportOptions) error {
 	doc := newDoc("GitLab activity - "+year, subtitle(d, opt), footer(d))
+	doc.hidden(opt.Hidden)
 	s := p.Stats(opt.Loc)
 	doc.tiles(statTiles(s), 4)
 	note := fmt.Sprintf("%d active day%s this year.", s.ActiveDays, plural(s.ActiveDays))
